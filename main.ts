@@ -1,22 +1,22 @@
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, statSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const targetDir = process.env.MAKEFUN_OUTPUT_DIR;
-if (!targetDir) {
-  console.error("set MAKEFUN_OUTPUT_DIR to the folder that should receive entry.png");
+const outDir = process.env.MAKEFUN_OUTPUT_DIR;
+if (!outDir) {
+  console.error("error: MAKEFUN_OUTPUT_DIR is not set");
   process.exit(1);
 }
 
-const here = dirname(fileURLToPath(import.meta.url));
-const posterPath = join(here, "entry.png");
-if (!existsSync(posterPath)) {
-  console.error(`no entry.png next to main.ts (${posterPath})`);
+const scriptDir = dirname(fileURLToPath(import.meta.url));
+const source = join(scriptDir, "entry.png");
+if (!existsSync(source)) {
+  console.error(`error: entry.png is missing next to main.ts (${source})`);
   process.exit(1);
 }
 
-const pngBytes = readFileSync(posterPath);
-mkdirSync(targetDir, { recursive: true });
-const destination = join(targetDir, "entry.png");
-writeFileSync(destination, pngBytes);
-console.log(`wrote ${pngBytes.length} bytes to ${destination}`);
+mkdirSync(outDir, { recursive: true });
+const destination = join(outDir, "entry.png");
+copyFileSync(source, destination);
+const bytes = statSync(destination).size;
+console.log(`copied entry.png (${bytes} bytes) to ${destination}`);

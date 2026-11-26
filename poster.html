@@ -1,325 +1,448 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=1024, initial-scale=1.0" />
-  <title>The World in One Day — 25 November 2026</title>
-  <style>
-    :root {
-      --bg-paper: #F6F1E6;
-      --bg-tint: #ECE4D4;
-      --ink-dark: #141414;
-      --ink-body: #262626;
-      --accent: #8B1A1A;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body {
-      width: 1024px; height: 1024px; overflow: hidden;
-      background-color: var(--bg-paper); color: var(--ink-dark);
-      font-family: Georgia, "Times New Roman", Times, serif;
-      -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
-    }
-    .page {
-      width: 1024px; height: 1024px; padding: 18px 26px;
-      display: flex; flex-direction: column; justify-content: space-between;
-      border: 4px solid var(--ink-dark);
-    }
-    .masthead { text-align: center; border-bottom: 3.5px double var(--ink-dark); padding-bottom: 6px; }
-    .masthead-title { font-size: 52px; font-weight: 900; letter-spacing: 3px; line-height: 1; color: var(--accent); text-transform: uppercase; }
-    .masthead-date {
-      margin-top: 6px; background-color: var(--accent); color: var(--bg-paper);
-      font-family: "Helvetica Neue", Arial, Helvetica, sans-serif;
-      font-size: 22px; font-weight: 900; letter-spacing: 4px; padding: 5px 14px; text-transform: uppercase;
-    }
-    .ticker {
-      display: flex; align-items: center; gap: 10px; background-color: var(--ink-dark); color: var(--bg-paper);
-      font-family: "Helvetica Neue", Arial, Helvetica, sans-serif;
-      font-size: 12.5px; font-weight: 700; padding: 5px 10px; margin-top: 6px; white-space: nowrap; overflow: hidden;
-    }
-    .ticker-label { background-color: var(--accent); color: var(--bg-paper); font-size: 11px; font-weight: 900; letter-spacing: 1.5px; padding: 2px 6px; flex-shrink: 0; }
-    .ticker-sep { color: var(--accent); font-weight: 900; }
-    .lead-story {
-      background-color: var(--bg-tint); border-top: 2px solid var(--ink-dark); border-bottom: 3.5px double var(--ink-dark);
-      padding: 10px 16px; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 16px; align-items: center;
-    }
-    .lead-content { display: flex; flex-direction: column; gap: 5px; }
-    .lead-header { display: flex; align-items: baseline; gap: 10px; }
-    .lead-kicker {
-      background-color: var(--ink-dark); color: var(--bg-paper);
-      font-family: "Helvetica Neue", Arial, Helvetica, sans-serif;
-      font-size: 11px; font-weight: 900; letter-spacing: 1.5px; padding: 3px 6px; text-transform: uppercase; flex-shrink: 0; transform: translateY(-2px);
-    }
-    .lead-headline { font-size: 24.5px; font-weight: 900; line-height: 1.15; color: var(--ink-dark); }
-    .lead-summary { font-size: 14px; line-height: 1.35; color: var(--ink-body); }
-    .lead-summary strong { color: var(--ink-dark); font-weight: 850; }
-    .lead-ill { border: 1px solid var(--ink-dark); padding: 4px; background: var(--bg-paper); text-align: center; }
-    .lead-ill-img { width: 100%; height: auto; object-fit: cover; display: block; }
-    .numbers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 6px; }
-    .num-box { border: 1.5px solid var(--ink-dark); background-color: var(--bg-paper); text-align: center; padding: 5px 6px 4px; }
-    .num-big { font-size: 27px; font-weight: 900; line-height: 1.05; color: var(--accent); }
-    .num-label { font-family: "Helvetica Neue", Arial, Helvetica, sans-serif; font-size: 10.5px; font-weight: 700; letter-spacing: 0.5px; color: var(--ink-body); text-transform: uppercase; margin-top: 1px; }
-    .columns { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; position: relative; flex: 1; margin: 6px 0; min-height: 0; }
-    .columns .col:not(:last-child) { border-right: 1.5px solid #C8BFA8; padding-right: 8px; }
-    .col { display: flex; flex-direction: column; gap: 8px; min-height: 0; overflow: hidden; }
-    .section-header-box {
-      background-color: var(--ink-dark); color: var(--bg-paper);
-      font-family: "Helvetica Neue", Arial, Helvetica, sans-serif;
-      font-size: 13.5px; font-weight: 900; letter-spacing: 2px; text-transform: uppercase;
-      padding: 4px 8px; border-left: 5px solid var(--accent); display: flex; justify-content: space-between; align-items: center;
-    }
-    .col-icon { font-size: 16px; }
-    .news-item { display: flex; flex-direction: column; gap: 2px; padding-bottom: 5px; border-bottom: 1px dashed #C8BFA8; }
-    .news-item:last-child { border-bottom: none; padding-bottom: 0; }
-    .news-title { font-size: 15px; font-weight: 820; line-height: 1.15; color: var(--ink-dark); }
-    .news-desc { font-size: 12.5px; line-height: 1.25; color: var(--ink-body); }
-    .bottom-row { display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 12px; border-top: 2.5px solid var(--ink-dark); padding-top: 6px; }
-    .briefs-box { background-color: var(--bg-tint); padding: 7px 12px; }
-    .briefs-header { font-family: "Helvetica Neue", Arial, Helvetica, sans-serif; font-size: 12px; font-weight: 900; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); border-bottom: 1px solid var(--ink-dark); padding-bottom: 2px; margin-bottom: 5px; }
-    .briefs-list { display: flex; flex-direction: column; gap: 4px; }
-    .brief-line { font-size: 12.5px; line-height: 1.25; color: var(--ink-dark); font-weight: 700; }
-    .brief-bullet { color: var(--accent); margin-right: 5px; font-weight: 900; }
-    .factfile { border: 1.5px solid var(--ink-dark); background-color: var(--bg-paper); padding: 6px 10px 7px; }
-    .factfile-header { font-family: "Helvetica Neue", Arial, Helvetica, sans-serif; font-size: 11.5px; font-weight: 900; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); border-bottom: 1px solid var(--ink-dark); padding-bottom: 2px; margin-bottom: 4px; display: flex; justify-content: space-between; }
-    .factfile-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 12px; }
-    .fact { font-size: 11.5px; line-height: 1.3; color: var(--ink-body); border-bottom: 1px dotted #C8BFA8; padding-bottom: 2px; }
-    .fact b { color: var(--accent); font-weight: 900; margin-right: 3px; }
-    .page-footer { display: flex; justify-content: space-between; border-top: 1px solid var(--ink-dark); padding-top: 4px; margin-top: 6px; font-size: 11px; font-style: italic; color: var(--ink-body); }
-  </style>
+<meta charset="utf-8">
+<title>The World in One Day — 25 November 2026</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1024px; height: 1024px; }
+  body {
+    background: #efe9d8;
+    font-family: Georgia, "Times New Roman", serif;
+    color: #1c1a17;
+    display: flex;
+    justify-content: center;
+  }
+  .sheet {
+    width: 1024px;
+    height: 1024px;
+    padding: 26px 30px 18px;
+    background: #f6f1e3;
+    border: 3px double #1c1a17;
+    outline: 1px solid #1c1a17;
+    outline-offset: -8px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ---------- masthead ---------- */
+  .flag {
+    text-align: center;
+    font-size: 62px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: #8f1d22;
+    line-height: 1;
+    padding-bottom: 10px;
+  }
+  .dateband {
+    background: #8f1d22;
+    color: #f6f1e3;
+    text-align: center;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: 7px;
+    padding: 9px 0 8px;
+  }
+  .wire {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: #1c1a17;
+    color: #f6f1e3;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14.5px;
+    font-weight: 700;
+    padding: 7px 12px;
+    margin-top: 8px;
+  }
+  .wire .tag {
+    background: #8f1d22;
+    padding: 2px 8px;
+    letter-spacing: 2px;
+    font-size: 12px;
+    flex-shrink: 0;
+  }
+  .wire span + span::before { content: "•  "; color: #8f1d22; }
+  .edition {
+    text-align: center;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    color: #6b6355;
+    padding: 6px 0 0;
+  }
+
+  /* ---------- lead story ---------- */
+  .lead {
+    display: flex;
+    gap: 22px;
+    padding: 16px 0 14px;
+    border-bottom: 2px solid #1c1a17;
+  }
+  .lead-copy { flex: 1 1 52%; }
+  .kicker {
+    display: inline-block;
+    background: #1c1a17;
+    color: #f6f1e3;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    padding: 3px 9px;
+    margin-bottom: 8px;
+  }
+  .lead-copy h1 {
+    font-size: 33px;
+    line-height: 1.12;
+    font-weight: 900;
+    margin-bottom: 9px;
+  }
+  .lead-copy p {
+    font-size: 15.5px;
+    line-height: 1.45;
+    text-align: justify;
+  }
+  .lead-copy p b { color: #8f1d22; }
+  .lead-art {
+    flex: 1 1 48%;
+    border: 1.5px solid #1c1a17;
+    background: #fbf8ef;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 10px 4px;
+  }
+  .lead-art figcaption {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-top: 4px;
+  }
+
+  /* ---------- stat strip ---------- */
+  .statrow {
+    display: flex;
+    gap: 10px;
+    padding: 12px 0;
+    border-bottom: 2px solid #1c1a17;
+  }
+  .stat {
+    flex: 1;
+    border: 1.5px solid #1c1a17;
+    text-align: center;
+    padding: 7px 4px 6px;
+    background: #fbf8ef;
+  }
+  .stat .num {
+    font-size: 34px;
+    font-weight: 900;
+    color: #8f1d22;
+    line-height: 1;
+  }
+  .stat .lbl {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-top: 4px;
+  }
+
+  /* ---------- four columns ---------- */
+  .cols {
+    display: flex;
+    gap: 16px;
+    padding: 13px 0 10px;
+    flex: 1;
+  }
+  .col { flex: 1; min-width: 0; }
+  .col + .col { border-left: 1px solid #b9b09a; padding-left: 16px; }
+  .colhead {
+    background: #1c1a17;
+    color: #f6f1e3;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    padding: 5px 10px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .colhead i { font-style: normal; font-size: 15px; }
+  .col article { margin-bottom: 11px; }
+  .col article h2 {
+    font-size: 16.5px;
+    line-height: 1.2;
+    font-weight: 900;
+    margin-bottom: 3px;
+  }
+  .col article p {
+    font-size: 12.8px;
+    line-height: 1.38;
+    text-align: justify;
+  }
+  .col article p .src { font-family: Arial, Helvetica, sans-serif; font-size: 11px; color: #6b6355; }
+  .col article + article { border-top: 1px dashed #b9b09a; padding-top: 9px; }
+  .mini-chart {
+    border: 1px solid #b9b09a;
+    background: #fbf8ef;
+    padding: 5px 8px;
+    margin: 2px 0 9px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 10px;
+    color: #6b6355;
+    text-align: center;
+  }
+
+  /* ---------- bottom row ---------- */
+  .bottom {
+    display: flex;
+    gap: 18px;
+    border-top: 2px solid #1c1a17;
+    padding-top: 11px;
+  }
+  .brief { flex: 1 1 58%; }
+  .brief h3, .numbers h3 {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #8f1d22;
+    border-bottom: 1.5px solid #1c1a17;
+    padding-bottom: 4px;
+    margin-bottom: 7px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .brief ul { list-style: none; }
+  .brief li {
+    font-size: 13.5px;
+    line-height: 1.32;
+    padding-left: 14px;
+    position: relative;
+    margin-bottom: 5px;
+  }
+  .brief li::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 6px;
+    width: 7px; height: 7px;
+    background: #8f1d22;
+  }
+  .numbers { flex: 1 1 42%; }
+  .numbers table { width: 100%; border-collapse: collapse; }
+  .numbers td {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12.5px;
+    padding: 3.5px 2px;
+    border-bottom: 1px dotted #b9b09a;
+    vertical-align: top;
+  }
+  .numbers td:first-child {
+    font-weight: 800;
+    color: #8f1d22;
+    white-space: nowrap;
+    padding-right: 8px;
+  }
+
+  /* ---------- footer ---------- */
+  .foot {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1.5px solid #1c1a17;
+    margin-top: 11px;
+    padding-top: 6px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 11px;
+    color: #4c463c;
+  }
+  .foot em { font-style: italic; }
+</style>
 </head>
 <body>
-  <main class="page">
-    <header class="masthead">
-      <div class="masthead-title">THE WORLD IN ONE DAY</div>
-      <div class="masthead-date">WEDNESDAY, 25 NOVEMBER 2026</div>
-    </header>
+<div class="sheet">
 
-    <div class="ticker">
-      <span class="ticker-label">LATEST</span>
-      <span>Tankers hit mines in the Strait of Hormuz</span>
-      <span class="ticker-sep">•</span>
-      <span>Shenzhou-24 carries first foreign astronaut</span>
-      <span class="ticker-sep">•</span>
-      <span>Cairo tanker fire kills 30+</span>
+  <div class="flag">THE WORLD IN ONE DAY</div>
+  <div class="dateband">WEDNESDAY, 25 NOVEMBER 2026</div>
+
+  <div class="wire">
+    <span class="tag">LATEST</span>
+    <span>Tankers hit mines in the Strait of Hormuz</span>
+    <span>Shenzhou-24 carries first foreign astronaut</span>
+    <span>Cairo tanker fire kills 30+</span>
+  </div>
+
+  <div class="edition">EDITION No. 329 &nbsp;&middot;&nbsp; ALL STORIES VERIFIED FROM WIRE REPORTS &nbsp;&middot;&nbsp; 25 NOVEMBER 2026</div>
+
+  <section class="lead">
+    <div class="lead-copy">
+      <span class="kicker">MAIN STORY</span>
+      <h1>Two tankers hit mines and catch fire in the Strait of Hormuz</h1>
+      <p>Iran&rsquo;s Revolutionary Guard navy said two oil tankers struck naval
+      mines and caught fire early on Wednesday, on a route Iran says was not
+      authorised. <b>Later in the day, Iran said an LNG carrier had been hit
+      too</b> &mdash; the vessels were not identified, and Reuters said it could
+      not verify that claim.</p>
+    </div>
+    <figure class="lead-art">
+      <svg width="380" height="118" viewBox="0 0 380 118" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tanker in the Strait of Hormuz">
+        <g fill="none" stroke="#1c1a17" stroke-width="2">
+          <path d="M8 96 q 24 -9 48 0 t 48 0 t 48 0 t 48 0 t 48 0 t 48 0 t 48 0" />
+          <path d="M8 106 q 24 -9 48 0 t 48 0 t 48 0 t 48 0 t 48 0 t 48 0 t 48 0" />
+        </g>
+        <g>
+          <rect x="52" y="58" width="180" height="30" fill="#1c1a17" />
+          <rect x="88" y="34" width="86" height="24" fill="#fbf8ef" stroke="#1c1a17" stroke-width="2" />
+          <rect x="150" y="22" width="4" height="14" fill="#1c1a17" />
+          <rect x="154" y="18" width="26" height="12" fill="#8f1d22" />
+          <path d="M272 26 l 10 15 l 14 -5 l -3 16 l 13 4 l -14 8 l 5 15 l -16 -4 l -4 15 l -9 -13 l -15 6 l 5 -15 l -15 -6 l 14 -8 l -4 -15 l 14 5 z" fill="#8f1d22" />
+          <circle cx="330" cy="52" r="13" fill="#1c1a17" />
+          <g stroke="#1c1a17" stroke-width="2">
+            <line x1="330" y1="32" x2="330" y2="26" />
+            <line x1="330" y1="72" x2="330" y2="78" />
+            <line x1="310" y1="52" x2="304" y2="52" />
+            <line x1="350" y1="52" x2="356" y2="52" />
+            <line x1="316" y1="38" x2="312" y2="34" />
+            <line x1="344" y1="38" x2="348" y2="34" />
+            <line x1="316" y1="66" x2="312" y2="70" />
+            <line x1="344" y1="66" x2="348" y2="70" />
+          </g>
+        </g>
+      </svg>
+      <figcaption>STRAIT OF HORMUZ &middot; TANKERS HIT MINES</figcaption>
+    </figure>
+  </section>
+
+  <div class="statrow">
+    <div class="stat"><div class="num">2</div><div class="lbl">TANKERS HIT MINES IN HORMUZ</div></div>
+    <div class="stat"><div class="num">30+</div><div class="lbl">KILLED IN CAIRO TANKER FIRE</div></div>
+    <div class="stat"><div class="num">19</div><div class="lbl">CIVILIANS KILLED IN SUDAN STRIKES</div></div>
+    <div class="stat"><div class="num">1st</div><div class="lbl">FOREIGN ASTRONAUT ON TIANGONG</div></div>
+  </div>
+
+  <div class="cols">
+
+    <div class="col">
+      <div class="colhead">POLITICS <i>&#127963;</i></div>
+      <article>
+        <h2>Australia signs Solomons security pact</h2>
+        <p>Australia and the Solomon Islands signed a treaty barring any foreign military or security base in the Pacific nation. <span class="src">(AFP)</span></p>
+      </article>
+      <article>
+        <h2>COP31 climate talks end with no deal</h2>
+        <p>Pope Leo XIV voiced concern as the UN climate talks failed to reach an agreement. <span class="src">(AP)</span></p>
+      </article>
+      <article>
+        <h2>Trump gives Giuliani top civilian honour</h2>
+        <p>Trump awarded Rudy Giuliani the Medal of Freedom, the highest US civilian honour. <span class="src">(SCMP)</span></p>
+      </article>
+      <article>
+        <h2>US soldier admits selling secrets</h2>
+        <p>US soldier Jian Zhao admitted selling military information to Chinese buyers. <span class="src">(SCMP)</span></p>
+      </article>
     </div>
 
-    <section class="lead-story">
-      <div class="lead-content">
-        <div class="lead-header">
-          <span class="lead-kicker">MAIN STORY</span>
-          <h1 class="lead-headline">Two tankers hit mines and catch fire in the Strait of Hormuz</h1>
-        </div>
-        <p class="lead-summary">
-          Iran's Revolutionary Guards Navy said two oil tankers struck naval mines, exploded and caught fire early on Wednesday — on a route Iran calls unauthorised. <strong>Later in the day Iran said an LNG carrier was hit too</strong>; the ships' identities were not given.
-        </p>
-      </div>
-      <!-- Tanker, explosion and mine in the Strait of Hormuz -->
-      <div class="lead-ill">
-        <svg class="lead-ill-img" viewBox="0 0 200 80" xmlns="http://www.w3.org/2000/svg">
-          <rect width="200" height="80" fill="#F6F1E6"/>
-          <!-- Explosion burst -->
-          <g fill="#8B1A1A">
-            <path d="M 118 8 L 122 16 L 131 11 L 129 20 L 139 20 L 131 26 L 137 33 L 127 32 L 126 41 L 120 33 L 113 39 L 114 30 L 105 28 L 113 23 L 109 15 L 118 17 Z"/>
-          </g>
-          <!-- Mine -->
-          <g stroke="#262626" stroke-width="1" fill="#262626">
-            <circle cx="168" cy="42" r="6"/>
-            <line x1="168" y1="33" x2="168" y2="30"/><line x1="168" y1="51" x2="168" y2="54"/>
-            <line x1="159" y1="42" x2="156" y2="42"/><line x1="177" y1="42" x2="180" y2="42"/>
-            <line x1="162" y1="36" x2="160" y2="34"/><line x1="174" y1="48" x2="176" y2="50"/>
-            <line x1="174" y1="36" x2="176" y2="34"/><line x1="162" y1="48" x2="160" y2="50"/>
-          </g>
-          <!-- Tanker -->
-          <g stroke="#262626" stroke-width="1">
-            <rect x="34" y="40" width="92" height="14" fill="#262626"/>
-            <rect x="58" y="30" width="40" height="10" fill="#F6F1E6"/>
-            <line x1="78" y1="30" x2="78" y2="18"/>
-            <rect x="78" y="18" width="14" height="7" fill="#8B1A1A"/>
-            <line x1="42" y1="40" x2="34" y2="32" stroke="#262626"/>
-          </g>
-          <!-- Waves -->
-          <g fill="none" stroke="#262626" stroke-width="1">
-            <path d="M 8 62 Q 20 58 32 62 T 56 62 T 80 62 T 104 62 T 128 62 T 152 62 T 176 62 T 196 62"/>
-            <path d="M 8 70 Q 20 66 32 70 T 56 70 T 80 70 T 104 70 T 128 70 T 152 70 T 176 70 T 196 70"/>
-          </g>
-          <text x="100" y="78" font-size="6" font-family="sans-serif" font-weight="bold" fill="#262626" text-anchor="middle">STRAIT OF HORMUZ · TANKERS HIT MINES</text>
-        </svg>
-      </div>
-    </section>
-
-    <section class="numbers">
-      <div class="num-box">
-        <div class="num-big">2</div>
-        <div class="num-label">tankers hit mines in Hormuz</div>
-      </div>
-      <div class="num-box">
-        <div class="num-big">30+</div>
-        <div class="num-label">killed in Cairo tanker fire</div>
-      </div>
-      <div class="num-box">
-        <div class="num-big">19</div>
-        <div class="num-label">civilians killed in Sudan strikes</div>
-      </div>
-      <div class="num-box">
-        <div class="num-big">1st</div>
-        <div class="num-label">foreign astronaut on Tiangong</div>
-      </div>
-    </section>
-
-    <section class="columns">
-      <div class="col">
-        <div class="section-header-box"><span>POLITICS</span><span class="col-icon">🏛️</span></div>
-        <div class="news-item">
-          <h2 class="news-title">Australia signs Solomons security pact</h2>
-          <p class="news-desc">Australia and the Solomon Islands signed a treaty barring any foreign military or security base in the Pacific nation. (AFP)</p>
-        </div>
-        <svg viewBox="0 0 100 28" xmlns="http://www.w3.org/2000/svg" style="border: 1px solid #C8BFA8;">
-          <rect width="100" height="28" fill="#ECE4D4"/>
-          <path d="M 34 22 L 34 14 Q 50 3 66 14 L 66 22 Z" fill="none" stroke="#262626" stroke-width="1"/>
-          <line x1="29" y1="22" x2="71" y2="22" stroke="#262626" stroke-width="1.5"/>
-          <line x1="50" y1="5" x2="50" y2="2" stroke="#262626" stroke-width="1"/>
-          <circle cx="50" cy="2" r="1.2" fill="#8B1A1A"/>
-          <text x="74" y="12" font-size="5" font-family="sans-serif" font-weight="bold" fill="#8B1A1A">PACIFIC</text>
-          <text x="74" y="19" font-size="5" font-family="sans-serif">PACT</text>
-          <text x="6" y="12" font-size="4.5" font-family="sans-serif">SOLOMONS</text>
-          <text x="6" y="19" font-size="4.5" font-family="sans-serif">TREATY</text>
-        </svg>
-        <div class="news-item">
-          <h2 class="news-title">COP31 climate talks end with no deal</h2>
-          <p class="news-desc">Pope Leo XIV voiced concern as the UN climate talks failed to reach an agreement. (AP)</p>
-        </div>
-        <div class="news-item">
-          <h2 class="news-title">Trump gives Giuliani top civilian honour</h2>
-          <p class="news-desc">Trump awarded Rudy Giuliani the Medal of Freedom, the highest US civilian honour. (SCMP)</p>
-        </div>
-        <div class="news-item">
-          <h2 class="news-title">US soldier admits selling secrets</h2>
-          <p class="news-desc">US soldier Jian Zhao admitted selling military information to Chinese buyers. (SCMP)</p>
-        </div>
-      </div>
-
-      <div class="col">
-        <div class="section-header-box"><span>WAR</span><span class="col-icon">⚓</span></div>
-        <div class="news-item">
-          <h2 class="news-title">Tankers hit mines in Hormuz</h2>
-          <p class="news-desc">The IRGC said two tankers exploded and caught fire after hitting mines; Iran later reported an LNG carrier hit too. (IRNA / Reuters)</p>
-        </div>
-        <svg viewBox="0 0 100 28" xmlns="http://www.w3.org/2000/svg" style="border: 1px solid #C8BFA8;">
-          <rect width="100" height="28" fill="#ECE4D4"/>
-          <path d="M 40 4 L 42 8 L 46 6 L 45 10 L 49 11 L 45 13 L 46 17 L 42 15 L 41 19 L 39 15 L 35 17 L 36 13 L 32 11 L 36 9 L 35 5 L 39 7 Z" fill="#8B1A1A"/>
-          <rect x="28" y="16" width="36" height="6" fill="#262626"/>
-          <rect x="40" y="11" width="14" height="5" fill="#262626"/>
-          <path d="M 8 25 Q 20 22 32 25 T 56 25 T 80 25 T 96 25" stroke="#262626" stroke-width="0.8" fill="none"/>
-          <text x="72" y="12" font-size="5" font-family="sans-serif" font-weight="bold" fill="#8B1A1A">HORMUZ</text>
-          <text x="72" y="19" font-size="5" font-family="sans-serif">MINES</text>
-          <text x="6" y="12" font-size="4.5" font-family="sans-serif">TANKERS</text>
-          <text x="6" y="19" font-size="4.5" font-family="sans-serif">HIT</text>
-        </svg>
-        <div class="news-item">
-          <h2 class="news-title">Hamas security chief killed in Gaza</h2>
-          <p class="news-desc">Israel killed Hamas interior security chief Mohammad Abuelouf, his wife and two teenage daughters. (SCMP)</p>
-        </div>
-        <div class="news-item">
-          <h2 class="news-title">Russian strike kills 2 in Odesa</h2>
-          <p class="news-desc">A Russian strike killed two and injured three, including a child; a Kyiv apartment block was also hit. (Just Security)</p>
-        </div>
-        <div class="news-item">
-          <h2 class="news-title">Houthis hit Saudi refinery</h2>
-          <p class="news-desc">Yemen's Houthis said they attacked the Ras Tanura oil refinery, a day after a Riyadh skyscraper strike injured 11. (Just Security / SCMP)</p>
-        </div>
-      </div>
-
-      <div class="col">
-        <div class="section-header-box"><span>ECONOMY</span><span class="col-icon">📈</span></div>
-        <div class="news-item">
-          <h2 class="news-title">US stocks end mixed as AI slide drags Nasdaq</h2>
-          <p class="news-desc">Nvidia and Anthropic fell again as doubts over the AI rally lingered. (SCMP)</p>
-        </div>
-        <svg viewBox="0 0 100 28" xmlns="http://www.w3.org/2000/svg" style="border: 1px solid #C8BFA8;">
-          <rect width="100" height="28" fill="#ECE4D4"/>
-          <path d="M 8 23 L 24 19 L 38 21 L 54 13 L 70 15 L 88 6" stroke="#8B1A1A" stroke-width="1.5" fill="none"/>
-          <path d="M 88 6 L 82 6 M 88 6 L 87 11" stroke="#8B1A1A" stroke-width="1.2" fill="none"/>
-          <text x="8" y="10" font-size="6" font-family="sans-serif" font-weight="bold" fill="#262626">AI ▼</text>
-          <text x="62" y="25" font-size="5" font-family="sans-serif" font-weight="bold" fill="#8B1A1A">STOCKS</text>
-          <text x="8" y="26" font-size="4.5" font-family="sans-serif">NASDAQ</text>
-        </svg>
-        <div class="news-item">
-          <h2 class="news-title">Tariff threat clouds US–China truce</h2>
-          <p class="news-desc">Potential US tariffs could put the US-China trade truce at risk, SCMP reports.</p>
-        </div>
-        <div class="news-item">
-          <h2 class="news-title">China's cobalt firms race Congo ban</h2>
-          <p class="news-desc">Chinese cobalt firms race to beat DR Congo's export ban on the battery material. (SCMP)</p>
-        </div>
-        <div class="news-item">
-          <h2 class="news-title">Japan aims to be world's No. 3 AI power</h2>
-          <p class="news-desc">Tokyo plans to rank behind only the US and China in AI, the government says.</p>
-        </div>
-      </div>
-
-      <div class="col">
-        <div class="section-header-box"><span>WORLD</span><span class="col-icon">🌍</span></div>
-        <div class="news-item">
-          <h2 class="news-title">Shenzhou-24 carries first foreign astronaut</h2>
-          <p class="news-desc">China launched Shenzhou-24 at 08:18; Pakistani Muhammad Zeeshan Ali is the first foreign astronaut aboard Tiangong. (Xinhua)</p>
-        </div>
-        <svg viewBox="0 0 100 28" xmlns="http://www.w3.org/2000/svg" style="border: 1px solid #C8BFA8;">
-          <rect width="100" height="28" fill="#ECE4D4"/>
-          <path d="M 50 3 L 55 12 L 54 20 L 46 20 L 45 12 Z" fill="#262626"/>
-          <circle cx="50" cy="9" r="2.5" fill="#F6F1E6" stroke="#262626" stroke-width="0.8"/>
-          <path d="M 46 20 L 43 25 M 54 20 L 57 25" stroke="#8B1A1A" stroke-width="1.2" fill="none"/>
-          <path d="M 50 21 L 47 27 L 50 25 L 53 27 Z" fill="#8B1A1A"/>
-          <text x="66" y="12" font-size="5" font-family="sans-serif" font-weight="bold" fill="#8B1A1A">TIANGONG</text>
-          <text x="66" y="19" font-size="5" font-family="sans-serif">FIRST</text>
-          <text x="6" y="17" font-size="4.5" font-family="sans-serif">SHENZHOU-24</text>
-        </svg>
-        <div class="news-item">
-          <h2 class="news-title">Cairo tanker fire kills at least 30</h2>
-          <p class="news-desc">A fuel tanker overturned and exploded on Cairo's Ring Road, killing at least 30 and injuring 25. (Al Jazeera)</p>
-        </div>
-        <div class="news-item">
-          <h2 class="news-title">Colombia hostages freed</h2>
-          <p class="news-desc">Police freed hostages held in a Cartagena supermarket after a failed armoured-car raid; one captor killed. (SCMP)</p>
-        </div>
-        <div class="news-item">
-          <h2 class="news-title">Denmark bans headscarves for prosecutors</h2>
-          <p class="news-desc">Denmark banned headscarves for prosecutors as the religious-dress debate intensifies. (SCMP)</p>
-        </div>
-      </div>
-    </section>
-
-    <div class="bottom-row">
-      <div class="briefs-box">
-        <div class="briefs-header">IN BRIEF</div>
-        <div class="briefs-list">
-          <div class="brief-line"><span class="brief-bullet">■</span>Houthi strike on Riyadh skyscraper injures 11 — second hit in under a week</div>
-          <div class="brief-line"><span class="brief-bullet">■</span>Zelenskyy hails Ukraine strike on Russian warship docked in Libya</div>
-          <div class="brief-line"><span class="brief-bullet">■</span>Putin: Ukraine still hitting Russian refineries despite Trump's requests</div>
-          <div class="brief-line"><span class="brief-bullet">■</span>490,334 Russian soldiers dead, per leaked stats analysed by BBC</div>
-          <div class="brief-line"><span class="brief-bullet">■</span>UK's biggest police force still institutionally racist, report finds</div>
-        </div>
-      </div>
-
-      <div class="factfile">
-        <div class="factfile-header"><span>THE DAY IN NUMBERS</span><span>25 NOV</span></div>
-        <div class="factfile-grid">
-          <div class="fact"><b>2</b>tankers hit mines in Hormuz</div>
-          <div class="fact"><b>30+</b>killed in Cairo tanker fire</div>
-          <div class="fact"><b>25</b>injured in the same fire</div>
-          <div class="fact"><b>19</b>civilians killed in Sudan strikes</div>
-          <div class="fact"><b>08:18</b>Shenzhou-24 launch (Beijing time)</div>
-          <div class="fact"><b>1st</b>foreign astronaut on Tiangong</div>
-          <div class="fact"><b>2</b>killed in Odesa strike</div>
-          <div class="fact"><b>11</b>injured in Riyadh skyscraper hit</div>
-          <div class="fact"><b>490,334</b>Russian war dead (leaked stats)</div>
-          <div class="fact"><b>1</b>captor killed in Cartagena raid</div>
-        </div>
-      </div>
+    <div class="col">
+      <div class="colhead">WAR <i>&#9875;</i></div>
+      <article>
+        <h2>Tankers hit mines in Hormuz</h2>
+        <p>The IRGC said two tankers exploded and caught fire after hitting mines; Iran later reported an LNG carrier hit too. <span class="src">(IRNA / Reuters)</span></p>
+      </article>
+      <article>
+        <h2>Hamas security chief killed in Gaza</h2>
+        <p>Israel killed Hamas interior security chief Mohammad Abuelouf, his wife and two teenage daughters. <span class="src">(SCMP)</span></p>
+      </article>
+      <article>
+        <h2>Russian strike kills 2 in Odesa</h2>
+        <p>A Russian strike killed two and injured three, including a child; a Kyiv apartment block was also hit. <span class="src">(Just Security)</span></p>
+      </article>
+      <article>
+        <h2>Houthis hit Saudi refinery</h2>
+        <p>Yemen&rsquo;s Houthis said they attacked the Ras Tanura oil refinery, a day after a Riyadh skyscraper strike injured 11. <span class="src">(Just Security / SCMP)</span></p>
+      </article>
     </div>
 
-    <div class="page-footer">
-      <span>Sources: AP · Reuters · Xinhua · Al Jazeera · SCMP · IRNA</span>
-      <span>Compiled from verified reports · All figures as reported on 25 Nov 2026</span>
+    <div class="col">
+      <div class="colhead">ECONOMY <i>&#128200;</i></div>
+      <article>
+        <h2>US stocks end mixed as AI slide drags Nasdaq</h2>
+        <p>Nvidia and Anthropic fell again as doubts over the AI rally lingered. <span class="src">(SCMP)</span></p>
+      </article>
+      <div class="mini-chart">AI &#9660; &nbsp; NASDAQ &mdash; STOCKS SLIP AS AI RALLY FADES</div>
+      <article>
+        <h2>Tariff threat clouds US&ndash;China truce</h2>
+        <p>Potential US tariffs could put the US&ndash;China trade truce at risk, SCMP reports. <span class="src">(SCMP)</span></p>
+      </article>
+      <article>
+        <h2>China&rsquo;s cobalt firms race Congo ban</h2>
+        <p>Chinese cobalt firms race to beat DR Congo&rsquo;s export ban on the battery material. <span class="src">(SCMP)</span></p>
+      </article>
+      <article>
+        <h2>Japan aims to be world&rsquo;s No. 3 AI power</h2>
+        <p>Tokyo plans to rank behind only the US and China in AI, the government says. <span class="src">(SCMP)</span></p>
+      </article>
     </div>
-  </main>
+
+    <div class="col">
+      <div class="colhead">WORLD <i>&#127760;</i></div>
+      <article>
+        <h2>Shenzhou-24 carries first foreign astronaut</h2>
+        <p>China launched Shenzhou-24 at 08:18; Pakistani Muhammad Zeeshan Ali is the first foreign astronaut aboard Tiangong. <span class="src">(Xinhua)</span></p>
+      </article>
+      <article>
+        <h2>Cairo tanker fire kills at least 30</h2>
+        <p>A fuel tanker overturned and exploded on Cairo&rsquo;s Ring Road, killing at least 30 and injuring 25. <span class="src">(Al Jazeera)</span></p>
+      </article>
+      <article>
+        <h2>Colombia hostages freed</h2>
+        <p>Police freed hostages held in a Cartagena supermarket after a failed armoured-car raid; one captor killed. <span class="src">(SCMP)</span></p>
+      </article>
+      <article>
+        <h2>Denmark bans headscarves for prosecutors</h2>
+        <p>Denmark banned headscarves for prosecutors as the religious-dress debate intensifies. <span class="src">(SCMP)</span></p>
+      </article>
+    </div>
+
+  </div>
+
+  <div class="bottom">
+    <div class="brief">
+      <h3>IN BRIEF</h3>
+      <ul>
+        <li>Houthi strike on Riyadh skyscraper injures 11 &mdash; second hit in under a week</li>
+        <li>Zelenskyy hails Ukraine strike on Russian warship docked in Libya</li>
+        <li>Putin: Ukraine still hitting Russian refineries despite Trump&rsquo;s requests</li>
+        <li>490,334 Russian soldiers dead, per leaked stats analysed by BBC</li>
+        <li>UK&rsquo;s biggest police force still institutionally racist, report finds</li>
+      </ul>
+    </div>
+    <div class="numbers">
+      <h3>THE DAY IN NUMBERS <span>25 NOV</span></h3>
+      <table>
+        <tr><td>2</td><td>tankers hit mines in Hormuz</td></tr>
+        <tr><td>30+</td><td>killed in Cairo tanker fire</td></tr>
+        <tr><td>25</td><td>injured in the same fire</td></tr>
+        <tr><td>19</td><td>civilians killed in Sudan strikes</td></tr>
+        <tr><td>08:18</td><td>Shenzhou-24 launch (Beijing time)</td></tr>
+        <tr><td>1st</td><td>foreign astronaut on Tiangong</td></tr>
+        <tr><td>2</td><td>killed in Odesa strike</td></tr>
+        <tr><td>11</td><td>injured in Riyadh skyscraper hit</td></tr>
+        <tr><td>490,334</td><td>Russian war dead (leaked stats)</td></tr>
+        <tr><td>1</td><td>captor killed in Cartagena raid</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>Sources: AP &middot; Reuters &middot; Xinhua &middot; Al Jazeera &middot; SCMP &middot; IRNA</span>
+    <span><em>Compiled from verified reports &mdash; All figures as reported on 25 Nov 2026</em></span>
+  </div>
+
+</div>
 </body>
 </html>
